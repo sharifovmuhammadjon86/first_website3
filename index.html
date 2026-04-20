@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>MetaV | Dark Metaverse Experience</title>
+  <!-- Google Fonts + modern dark theme reset -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #05020a;  /* deep black/purple background */
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      color: #f0edff;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    /* custom container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* glassmorphism effect for cards */
+    .glass-card {
+      background: rgba(15, 12, 32, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(108, 43, 217, 0.3);
+    }
+
+    /* header navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #c084fc, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      text-shadow: 0 0 8px rgba(168, 85, 247, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #ddd9ff;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #b77eff;
+      text-shadow: 0 0 4px #a855f7;
+    }
+
+    /* buttons dark style */
+    .btn-primary {
+      background: linear-gradient(95deg, #7c3aed, #a855f7);
+      border: none;
+      padding: 12px 32px;
+      border-radius: 40px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+      font-size: 15px;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.5);
+      background: linear-gradient(95deg, #8b5cf6, #c084fc);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #a855f7;
+      padding: 10px 30px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #e2d6ff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(168, 85, 247, 0.15);
+      border-color: #c084fc;
+      color: white;
+    }
+
+    /* hero section dark */
+    .hero {
+      display: flex;
+      margin-top: 140px;
+    }
+
+    .hero-left {
+      flex: 1.2;
+    }
+
+    .hero-badge {
+      background: rgba(124, 58, 237, 0.2);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #c7b9ff;
+      margin-bottom: 20px;
+      border: 0.5px solid #7c3aed60;
+    }
+
+    .hero-left h1 {
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(145deg, #ffffff, #c9b6ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 24px;
+    }
+
+    .hero-left p {
+      font-size: 18px;
+      color: #bfc5e0;
+      max-width: 500px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item h3 {
+      font-size: 34px;
+      font-weight: 800;
+      color: #f0eaff;
+    }
+
+    .stat-item p {
+      color: #a29fcf;
+      font-weight: 500;
+    }
+
+
+
+    .img-placeholder {
+      background: radial-gradient(circle at 30% 20%, #2a1e55, #0a0520);
+      border-radius: 32px;
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 280px;
+      font-size: 58px;
+    }
+    .info-section {
+      background: rgba(12, 8, 28, 0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 48px;
+      padding: 56px 48px;
+      margin: 60px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+      border: 1px solid #352d5a;
+    }
+
+    .info-text {
+      flex: 1;
+    }
+
+    .info-text h2 {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #e2d5ff, #b77eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .info-text p {
+      color: #bcb8e4;
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+
+
+    /* section titles */
+    .section-title {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      background: linear-gradient(125deg, #f0e9ff, #c5acff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section-title p {
+      color: #a6a0ce;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* cards dark grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .card {
+      background: rgba(20, 15, 40, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 28px 24px;
+      transition: all 0.25s;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #a855f7;
+      box-shadow: 0 20px 30px -10px rgba(124, 58, 237, 0.3);
+      background: rgba(30, 22, 60, 0.85);
+    }
+
+    .card-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #e5d9ff;
+    }
+
+    .card p {
+      color: #b2abda;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .card-link {
+      color: #cbadff;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 16px;
+      transition: 0.2s;
+    }
+
+    .card-link:hover {
+      color: #e9c6ff;
+      text-shadow: 0 0 2px #b77eff;
+    }
+
+    /* activity section dark theme */
+    .activity-section {
+      background: rgba(15, 10, 35, 0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 48px 40px;
+      margin: 60px 0;
+      text-align: center;
+      border: 1px solid #4a3a7a;
+    }
+
+    .activity-badge {
+      font-size: 52px;
+      margin-bottom: 20px;
+    }
+
+    .activity-section h2 {
+      font-size: 38px;
+      margin-bottom: 16px;
+      color: #ede4ff;
+    }
+
+    .event-highlight {
+      margin-top: 30px;
+      display: inline-block;
+      background: rgba(100, 70, 180, 0.3);
+      backdrop-filter: blur(8px);
+      border-radius: 80px;
+      padding: 12px 32px;
+      font-weight: 700;
+      font-size: 20px;
+      color: #dacaff;
+      border: 1px solid #8b6df0;
+    }
+
+    /* footer dark */
+    .footer {
+      background: #02000c;
+      border-top: 1px solid #2a2352;
+      margin-top: 70px;
+      padding: 56px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col h4 {
+      color: #e5d9ff;
+      font-size: 20px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #a59bcb;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .footer-col a:hover {
+      color: #c7b0ff;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 28px;
+      margin-top: 20px;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid #1f1a3a;
+      font-size: 14px;
+      color: #8d84b5;
+    }
+    .img-vidio {
+      position: relative;
+      right: 25px;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero-left h1 {
+        font-size: 42px;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .info-section {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Navigation -->
+  <div class="navbar">
+    <div class="logo">MetaV</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Resource</a>
+      <a href="#">Pricing</a>
+      <a href="#">About Us</a>
+
+    </div>
+    <button class="btn-primary">Get Started</button>
+  </div>
+
+  <!-- Hero Section with dark vibe -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">✨ Metaverse awaits</div>
+      <h1>Explore the future of<br>the Metaverse</h1>
+      <p>Let's explore and create your experience with metaverse.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary">Get Started</button>
+        <button class="btn-outline">Explore Now</button>
+      </div>
+      <div class="stats">
+        <div class="stat-item"><h3>29K+</h3><p>Artworks</p></div>
+        <div class="stat-item"><h3>18K+</h3><p>Artists</p></div>
+        <div class="stat-item"><h3>25K+</h3><p>Auction</p></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img width="636px" src="./1.png" alt="">
+    </div>
+  </div>
+
+  <!-- What is Metaverse (dark adapt) -->
+  <div class="info-section">
+    <div class="info-img">
+      <img width="500px" src="./2.png" alt="">
+    </div>
+    <div class="info-text">
+      <h2>What is Metaverse</h2>
+      <p>Adipiscing at in tellus integer. Pellentesque massa placerat duis ultricies lacus. Nisi porta lorem mollis aliquam ut porttitor leo. Venenatis cras..</p>
+      <button class="btn-outline" style="border-color:#9f7aea;">Know More →</button>
+    </div>
+    <div class="info-img">
+    </div>
+  </div>
+
+  <!-- How does the Metaverse work? (cards + full content from screenshots) -->
+  <div class="section-title">
+    <h2>How does the Metaverse work</h2>
+    <p>Adipiscing at in tellus integer. Pellentesque massa placerat duis ultricies. Venenatis cras</p>
+  </div>
+  <div class="cards-grid">
+    <!-- Discuss with Colleagues -->
+    <div class="card">
+      <div class="card-icon"><img width="340px" src="./3.png" alt=""></div>
+      <h3>Discuss with Colleagues</h3>
+      <p>Working online is the same experience as work ing in an office. This will be achieved with.</p>
+      <div>
+        <a href="#" class="card-link">Try now →</a>
+        <a href="#" class="card-link">Explore now →</a>
+      </div>
+    </div>
+    <!-- Virtual Reality Concert -->
+    <div class="card">
+      <div class="card-icon"><img width="340px"  src="./4.png" alt=""></div>
+      <h3>Virtual Reality Concert</h3>
+      <p>Watching concerts virtually is one of the things that can be done in cyberspace.</p>
+      <div>
+        <a href="#" class="card-link">Try now →</a>
+        <a href="#" class="card-link">Explore now →</a>
+      </div>
+    </div>
+    <!-- Playing Games -->
+    <div class="card">
+      <div class="card-icon"><img width="340px" src="./5.png" alt=""></div>
+      <h3>Playing Games</h3>
+      <p>For gamers, the metaverse could be an interesting platform of choice for the..</p>
+      <div>
+        <a href="#" class="card-link">Try now →</a>
+        <a href="#" class="card-link">Explore now →</a>
+      </div>
+    </div>
+    <!-- Online Travel -->
+    <div class="card">
+      <div class="card-icon"><img width="340px" src="./6.png" alt=""></div>
+      <h3>Online Travel</h3>
+      <p>With cyberspace, online travel is certainly not impossible. We can do this with the help of.</p>
+      <div>
+        <a href="#" class="card-link">Try now →</a>
+        <a href="#" class="card-link">Explore now →</a>
+      </div>
+    </div>
+    <!-- Artworks -->
+    <div class="card">
+      <div class="card-icon"><img width="340px" src="./7.png" alt=""></div>
+      <h3>Artworks</h3>
+      <p>In the past, works of art such as paintings could only be seen in the real world.</p>
+      <div>
+        <a href="#" class="card-link">Try now →</a>
+        <a href="#" class="card-link">Explore now →</a>
+      </div>
+    </div>
+    <!-- Digital Clothing -->
+    <div class="card">
+      <div class="card-icon"><img width="340px" src="./8.png" alt=""></div>
+      <h3>Digital Clothing</h3>
+      <p>The community has also been active with the emergence of paintings or drawings.</p>
+      <div>
+        <a href="#" class="card-link">Try now →</a>
+        <a href="#" class="card-link">Explore now →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Latest Activity (matching third screenshot) -->
+  <div class="activity-section">
+    <h2>Our Latest Activity</h2>
+    <p style="max-width: 650px; margin: 0 auto 20px; color:#c2b5f0;">Adipiscing at in tellus integer. Pellentesque massa placerat duis ultricies. Venenatis cras</p>
+    <div class="event-highlight">
+      🔥 Metaverse Fashion Week 🔥
+    </div>
+    <div class="activity-badge"><img style="padding-top: 30px;" width="900px" class="img-vidio" src="./9.png" alt=""></div>
+  </div>
+</div>
+<div class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>MetaV</h4>
+        <p>Adipiscing at in tellus integer. Pellentesque massa placerat duis ultricies lacus. Nisi porta lorem mollis aliquam ut porttitor</p>
+      </div>
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <a href="#">About MetaV</a>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">NFT Marketplace</a>
+        <a href="#">Virtual Concert</a>
+        <a href="#">Gaming</a>
+        <a href="#">Artwork</a>
+        <a href="#">Online Travel</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="social-icons">
+          <span>📱</span>
+          <span>🎥</span>
+          <span>📷</span>
+        </div>
+        <p style="margin-top: 18px;">support@metav.io</p>
+      </div>
+    </div>
+    <div class="copyright">
+      2022 © MetaV.com All right reserved.
+    </div>
+  </div>
+</div>
+
+<!-- interactive demo: all buttons simulate metaverse navigation -->
+<script>
+  (function() {
+    const interactiveBtns = document.querySelectorAll('.btn-primary, .btn-outline, .card-link');
+    for (let btn of interactiveBtns) {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        console.log('🌌 MetaV dark realm: immersive experience selected');
+        alert('✨ Welcome to MetaV darkverse! This demo shows the full metaverse concept.');
+      });
+    }
+    // extra hover effect on stat items
+    const stats = document.querySelectorAll('.stat-item');
+    stats.forEach(stat => {
+      stat.style.cursor = 'pointer';
+      stat.addEventListener('click', () => alert('📊 Explore more metrics about the metaverse ecosystem'));
+    });
+  })();
+</script>
+</body>
+</html>
